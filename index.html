@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>X2TKJ ANTI BLADUS· coding lautan</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'JetBrains Mono', 'Fira Code', 'Courier New', monospace;
+        }
+
+        body {
+            background: #0b1f2f;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        /* LOADING OVERLAY */
+        #loading-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: #05121e;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            z-index: 9999;
+            transition: opacity 0.5s ease, visibility 0.5s;
+            border: 2px solid #00a8ff;
+            box-shadow: inset 0 0 50px #002b4d;
+        }
+
+        #loading-overlay.hidden {
+            opacity: 0;
+            visibility: hidden;
+        }
+
+        .loading-banner {
+            width: 90%;
+            max-width: 800px;
+            border: 3px solid #00b4ff;
+            box-shadow: 0 0 30px #0077ff;
+            margin-bottom: 25px;
+            border-radius: 30px;
+            overflow: hidden;
+        }
+
+        .loading-banner img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        .loading-video {
+            width: 90%;
+            max-width: 600px;
+            border: 3px solid #00b4ff;
+            box-shadow: 0 0 30px #0077ff;
+            margin-bottom: 30px;
+            background: #000c17;
+            border-radius: 30px;
+            overflow: hidden;
+        }
+
+        .loading-video video {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        .spinner {
+            width: 65px;
+            height: 65px;
+            border: 5px solid #004466;
+            border-top: 5px solid #00ddff;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            filter: drop-shadow(0 0 8px #00a6ff);
+        }
+
+        @keyframes spin { to { transform: rotate(360deg); } }
+
+        /* KONTEN UTAMA - lebar */
+        #main-content {
+            max-width: 1600px;
+            width: 100%;
+            background: #0a1a28;
+            border: 3px solid #0077be;
+            box-shadow: 0 0 40px #005f9e, inset 0 0 20px #002b55;
+            padding: 30px 25px;
+            opacity: 0;
+            transform: scale(0.98);
+            animation: fadeInMain 0.6s ease forwards;
+            color: #c0e0ff;
+            border-radius: 60px;
+        }
+
+        @keyframes fadeInMain {
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        /* BANNER ATAS - lebih lebar (persegi petak) */
+        .banner-top {
+            border: 4px solid #00a6ff;
+            box-shadow: 0 0 25px #0099ff;
+            margin-bottom: 20px;
+            border-radius: 40px;
+            overflow: hidden;
+            width: 100%;
+            aspect-ratio: 16/5; /* membuat banner lebar dan tidak terlalu tinggi */
+            max-height: 350px;
+            background: #002b4a;
+        }
+
+        .banner-top img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        /* WELCOME SECTION - dengan animasi typing loop */
+        .welcome-section {
+            background: #0d2438;
+            border: 2px solid #0088ff;
+            border-radius: 50px;
+            padding: 30px 30px;
+            margin: 20px 0 20px;
+            text-align: center;
+            box-shadow: inset 0 0 15px #001f3f, 0 0 20px #0066cc;
+        }
+
+        .welcome-text {
+            font-size: 3rem;
+            font-weight: 700;
+            color: #6ec8ff;
+            text-shadow: 0 0 10px #0099ff, 0 0 20px #0066cc;
+            min-height: 5rem;
+            font-family: 'Courier New', monospace;
+            letter-spacing: 3px;
+        }
+
+        .welcome-text span {
+            border-right: 4px solid #6ec8ff;
+            animation: blink 0.8s step-end infinite;
+            margin-left: 5px;
+        }
+
+        @keyframes blink { 50% { border-color: transparent; } }
+
+        /* DESKRIPSI KELAS (tanpa animasi judul X2TKJ) */
+        .deskripsi-kelas {
+            background: #0d2438;
+            border: 2px solid #0088ff;
+            border-radius: 50px;
+            padding: 20px 30px;
+            margin: 0 0 30px 0;
+            text-align: center;
+            box-shadow: inset 0 0 15px #001f3f;
+            font-size: 1.3rem;
+            color: #b3e4ff;
+        }
+
+        .deskripsi-kelas i {
+            color: #00a6ff;
+            margin-right: 10px;
+        }
+
+        /* SECTION TITLE */
+        .section-title {
+            font-size: 2rem;
+            color: #5fc1ff;
+            margin: 35px 0 20px;
+            padding-bottom: 5px;
+            border-bottom: 3px dashed #0077be;
+            display: inline-block;
+            text-shadow: 0 0 8px #0099ff;
+            letter-spacing: 2px;
+            border-radius: 30px 30px 0 0;
+            padding: 0 20px 5px 20px;
+        }
+
+        /* GRID CARD - dengan sudut lebar */
+        .grid-struktur {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            justify-content: center;
+        }
+
+        .card {
+            background: #0f2740;
+            border: 2px solid #0080ff;
+            padding: 20px 12px;
+            width: 170px;
+            text-align: center;
+            box-shadow: 0 0 20px #00407a, inset 0 0 10px #001e3c;
+            transition: 0.2s;
+            animation: float 4s infinite alternate ease-in-out;
+            border-radius: 30px;
+        }
+
+        .card:hover {
+            transform: translateY(-8px) scale(1.02);
+            border-color: #5fc1ff;
+            box-shadow: 0 0 35px #0077ff, inset 0 0 15px #0050a0;
+        }
+
+        @keyframes float {
+            0% { transform: translateY(0); }
+            100% { transform: translateY(-6px); }
+        }
+
+        /* FOTO KOTAK */
+        .foto-kotak {
+            width: 130px;
+            height: 130px;
+            object-fit: cover;
+            border: 4px solid #0099ff;
+            box-shadow: 0 0 20px #0066cc;
+            margin-bottom: 12px;
+            transition: 0.2s;
+            background: #113355;
+            border-radius: 0; /* KOTAK */
+        }
+
+        .card:hover .foto-kotak {
+            transform: scale(1.04) rotate(0.5deg);
+            border-color: #a3dbff;
+            box-shadow: 0 0 30px #00a6ff;
+        }
+
+        .nama {
+            font-weight: 700;
+            color: #ccecff;
+            background: #113555;
+            border: 1px solid #0080ff;
+            padding: 4px 8px;
+            font-size: 1rem;
+            display: inline-block;
+            box-shadow: inset 0 0 6px #001a33;
+            border-radius: 20px;
+        }
+
+        .jabatan {
+            font-size: 0.8rem;
+            color: #9fd3ff;
+            background: #0b2642;
+            border: 1px solid #0066aa;
+            padding: 3px 10px;
+            margin-top: 6px;
+            display: inline-block;
+            border-radius: 20px;
+        }
+
+        .wali-container {
+            display: flex;
+            justify-content: center;
+        }
+
+        /* FOOTER SOSMED - sudut lebar */
+        .footer-sosmed {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 25px;
+            margin-top: 50px;
+            padding: 20px 15px;
+            background: #0c1f32;
+            border: 2px solid #0077be;
+            box-shadow: inset 0 0 15px #002b4d;
+            border-radius: 60px;
+        }
+
+        .sosmed-item {
+            font-size: 1.2rem;
+            color: #c0e4ff;
+            background: #112c44;
+            border: 2px solid #0088ff;
+            padding: 10px 25px;
+            transition: 0.15s;
+            text-decoration: none;
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            box-shadow: 0 0 15px #004080;
+            border-radius: 40px;
+        }
+
+        .sosmed-item:hover {
+            transform: translateY(-4px);
+            background: #1a3f60;
+            border-color: #5fc1ff;
+            box-shadow: 0 0 25px #0099ff;
+        }
+
+        .sosmed-item i { font-size: 1.7rem; }
+
+        @media (max-width: 600px) {
+            .welcome-text { font-size: 2rem; }
+            .card { width: 150px; }
+            .foto-kotak { width: 110px; height: 110px; }
+            .banner-top { aspect-ratio: 16/6; }
+        }
+    </style>
+</head>
+<body>
+
+<!-- LOADING OVERLAY -->
+<div id="loading-overlay">
+    <div class="loading-banner">
+        <!-- GANTI LINK CATBOX BANNER LOADING -->
+        <img src="https://files.catbox.moe/gjnsg8.jpg" alt="banner loading">
+    </div>
+    <div class="loading-video">
+        <!-- GANTI LINK CATBOX VIDEO -->
+        <video autoplay muted loop playsinline>
+            <source src="https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4" type="video/mp4">
+            <img src="https://picsum.photos/600/350?random=2" style="width:100%">
+        </video>
+    </div>
+    <div class="spinner"></div>
+    <p style="color:#6ec8ff; margin-top:20px; font-size:1.3rem; text-shadow:0 0 8px blue;">[ system load ] 0x2TKJ...</p>
+</div>
+
+<!-- KONTEN UTAMA -->
+<div id="main-content">
+
+    <!-- BANNER ATAS - LEBIH LEBAR (persegi petak) -->
+    <div class="banner-top">
+        <!-- GANTI LINK CATBOX BANNER KELAS (ukuran besar) -->
+        <img src="https://files.catbox.moe/oszgcv.jpg" alt="banner x2tkj">
+    </div>
+
+    <!-- WELCOME SECTION DENGAN ANIMASI TYPING LOOP -->
+    <div class="welcome-section">
+        <div class="welcome-text" id="welcome-typing"></div>
+    </div>
+
+    <!-- DESKRIPSI KELAS (tanpa judul X2TKJ) -->
+    <div class="deskripsi-kelas">
+        <i class="fas fa-terminal"></i> X2 TKJ – SPESIALIS KABEL LAN, TAPI URUSAN CINTA MASIH OFFLINE 
+    </div>
+
+    <!-- WALI KELAS -->
+    <h2 class="section-title"><i class="fas fa-user-tie"></i> wali_kelas</h2>
+    <div class="wali-container">
+        <div class="card">
+            <!-- GANTI LINK CATBOX FOTO WALI KELAS -->
+            <img class="foto-kotak" src="https://picsum.photos/200/200?random=101" alt="wali">
+            <div class="nama">Ibu Anindya L.</div>
+            <div class="jabatan">wali_kelas</div>
+        </div>
+    </div>
+
+    <!-- PENGURUS INTI (7 orang) -->
+    <h2 class="section-title"><i class="fas fa-code-branch"></i> pengurus_inti</h2>
+    <div class="grid-struktur">
+        <!-- KETUA & WAKIL -->
+        <div class="card"><img class="foto-kotak" src="https://picsum.photos/200/200?random=11"><div class="nama">Arya Wiraguna</div><div class="jabatan">ketua</div></div>
+        <div class="card"><img class="foto-kotak" src="https://picsum.photos/200/200?random=12"><div class="nama">Bella Saputri</div><div class="jabatan">wakil_ketua</div></div>
+        <!-- SEKRETARIS & WAKIL -->
+        <div class="card"><img class="foto-kotak" src="https://picsum.photos/200/200?random=13"><div class="nama">Chandra Wijaya</div><div class="jabatan">sekretaris</div></div>
+        <div class="card"><img class="foto-kotak" src="https://picsum.photos/200/200?random=14"><div class="nama">Dinda Prameswari</div><div class="jabatan">wakil_sekretaris</div></div>
+        <!-- BENDAHARA & WAKIL -->
+        <div class="card"><img class="foto-kotak" src="https://picsum.photos/200/200?random=15"><div class="nama">Eko Prasetyo</div><div class="jabatan">bendahara</div></div>
+        <div class="card"><img class="foto-kotak" src="https://picsum.photos/200/200?random=16"><div class="nama">Fina Aulia</div><div class="jabatan">wakil_bendahara</div></div>
+        <!-- EDITOR KELAS -->
+        <div class="card"><img class="foto-kotak" src="https://picsum.photos/200/200?random=17"><div class="nama">Gilang Ramadhan</div><div class="jabatan">editor/developer</div></div>
+    </div>
+
+    <!-- ANGGOTA BIASA (22 orang) -->
+    <h2 class="section-title"><i class="fas fa-users"></i> anggota[] (22)</h2>
+    <div class="grid-struktur">
+        <!-- 22 card -->
+        <div class="card"><img class="foto-kotak" src="https://picsum.photos/200/200?random=21"><div class="nama">Hafidz Al-Fatih</div><div class="jabatan">anggota</div></div>
+        <div class="card"><img class="foto-kotak" src="https://picsum.photos/200/200?random=22"><div class="nama">Indah Lestari</div><div class="jabatan">anggota</div></div>
+        <div class="card"><img class="foto-kotak" src="https://picsum.photos/200/200?random=23"><div class="nama">Joko Susilo</div><div class="jabatan">anggota</div></div>
+        <div class="card"><img class="foto-kotak" src="https://picsum.photos/200/200?random=24"><div class="nama">Kartika Dewi</div><div class="jabatan">anggota</div></div>
+        <div class="card"><img class="foto-kotak" src="https://picsum.photos/200/200?random=25"><div class="nama">Leonardo K.</div><div class="jabatan">anggota</div></div>
+        <div class="card"><img class="foto-kotak" src="https://picsum.photos/200/200?random=26"><div class="nama">Maya Sari</div><div class="jabatan">anggota</div></div>
+        <div class="card"><img class="foto-kotak" src="https://picsum.photos/200/200?random=27"><div class="nama">Nanda Putra</div><div class="jabatan">anggota</div></div>
+        <div class="card"><img class="foto-kotak" src="https://picsum.photos/200/200?random=28"><div class="nama">Olivia Tan</div><div class="jabatan">anggota</div></div>
+        <div class="card"><img class="foto-kotak" src="https://picsum.photos/200/200?random=29"><div class="nama">Prasetyo Budi</div><div class="jabatan">anggota</div></div>
+        <div class="card"><img class="foto-kotak" src="https://picsum.photos/200/200?random=30"><div class="nama">Qori Ainun</div><div class="jabatan">anggota</div></div>
+        <div class="card"><img class="foto-kotak" src="https://picsum.photos/200/200?random=31"><div class="nama">Raditya Dika</div><div class="jabatan">anggota</div></div>
+        <div class="card"><img class="foto-kotak" src="https://picsum.photos/200/200?random=32"><div class="nama">Sasha Alexa</div><div class="jabatan">anggota</div></div>
+        <div class="card"><img class="foto-kotak" src="https://picsum.photos/200/200?random=33"><div class="nama">Teguh Wicaksono</div><div class="jabatan">anggota</div></div>
+        <div class="card"><img class="foto-kotak" src="https://picsum.photos/200/200?random=34"><div class="nama">Utami Nurjanah</div><div class="jabatan">anggota</div></div>
+        <div class="card"><img class="foto-kotak" src="https://picsum.photos/200/200?random=35"><div class="nama">Vino Bastian</div><div class="jabatan">anggota</div></div>
+        <div class="card"><img class="foto-kotak" src="https://picsum.photos/200/200?random=36"><div class="nama">Wulan Sari</div><div class="jabatan">anggota</div></div>
+        <div class="card"><img class="foto-kotak" src="https://picsum.photos/200/200?random=37"><div class="nama">Xavier Tan</div><div class="jabatan">anggota</div></div>
+        <div class="card"><img class="foto-kotak" src="https://picsum.photos/200/200?random=38"><div class="nama">Yuni Shara</div><div class="jabatan">anggota</div></div>
+        <div class="card"><img class="foto-kotak" src="https://picsum.photos/200/200?random=39"><div class="nama">Zaki Ahmad</div><div class="jabatan">anggota</div></div>
+        <div class="card"><img class="foto-kotak" src="https://picsum.photos/200/200?random=40"><div class="nama">Ayu Lestari</div><div class="jabatan">anggota</div></div>
+        <div class="card"><img class="foto-kotak" src="https://picsum.photos/200/200?random=41"><div class="nama">Bagus Pratama</div><div class="jabatan">anggota</div></div>
+        <div class="card"><img class="foto-kotak" src="https://picsum.photos/200/200?random=42"><div class="nama">Citra Kirana</div><div class="jabatan">anggota</div></div>
+    </div>
+
+    <!-- FOOTER SOSMED -->
+    <div class="footer-sosmed">
+        <a href="#" class="sosmed-item" target="_blank"><i class="fab fa-instagram"></i> @x2tkj_ocean</a>
+        <a href="#" class="sosmed-item" target="_blank"><i class="fab fa-tiktok"></i> @tkj.lautan</a>
+        <a href="#" class="sosmed-item" target="_blank"><i class="fab fa-whatsapp"></i> SALURAN X2TKJ</a>
+    </div>
+</div>
+
+<script>
+    (function() {
+        // Fungsi untuk animasi typing dengan loop (mengetik dan menghapus)
+        function createLoopTyping(elementId, textArray, speed = 150, pause = 2000) {
+            const el = document.getElementById(elementId);
+            if (!el) return;
+            let index = 0;
+            let isDeleting = false;
+            let currentText = '';
+            let charIndex = 0;
+
+            function type() {
+                const fullText = textArray[index];
+                if (isDeleting) {
+                    currentText = fullText.substring(0, charIndex - 1);
+                    charIndex--;
+                } else {
+                    currentText = fullText.substring(0, charIndex + 1);
+                    charIndex++;
+                }
+
+                el.innerHTML = currentText + '<span>|</span>';
+
+                if (!isDeleting && charIndex === fullText.length) {
+                    // selesai mengetik, pause lalu hapus
+                    isDeleting = true;
+                    setTimeout(type, pause);
+                } else if (isDeleting && charIndex === 0) {
+                    // selesai menghapus, pindah ke teks berikutnya
+                    isDeleting = false;
+                    index = (index + 1) % textArray.length;
+                    setTimeout(type, 200);
+                } else {
+                    setTimeout(type, isDeleting ? speed / 2 : speed);
+                }
+            }
+            type();
+        }
+
+        // Animasi untuk welcome (loop dengan beberapa variasi)
+        createLoopTyping('welcome-typing', ['WELCOME TO CLASS X2TKJ', 'WELCOME TO X2TKJ YPBS', 'X2TKJ ANTI BLADUS'], 150, 2000);
+
+        // Hilangkan loading
+        const loading = document.getElementById('loading-overlay');
+        function hideLoading() {
+            loading.classList.add('hidden');
+        }
+        window.addEventListener('load', function() {
+            setTimeout(hideLoading, 800);
+        });
+        setTimeout(hideLoading, 5000);
+    })();
+</script>
+
+<!-- Semua gambar placeholder picsum. Ganti dengan link Catbox asli. -->
+</body>
+</html>
